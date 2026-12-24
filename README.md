@@ -1,2 +1,2 @@
 # mailshield-
-this project ir basically used to protect our device from the fake emails.
+This project protect user's from the fake emails.
