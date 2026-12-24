@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Report #{{ scan.id }} - MailShield{% endblock %}
+{% block body %}
+<h1>Security Report #{{ scan.id }}</h1>
+<div class="panel">
+  <p><b>Verdict:</b> <span class="tag {{ scan.result|lower }}">{{ scan.result }}</span>
+     &nbsp; <b>Risk:</b> {{ scan.risk_score }}/100 ({{ details.level or '-' }})</p>
+  <p><b>From:</b> {{ scan.sender or '-' }}</p>
+  <p><b>Subject:</b> {{ scan.subject or '-' }}</p>
+  <p class="muted small">{{ scan.scanned_at }}</p>
+</div>
+<div class="panel">
+  <h3>Findings</h3>
+  <ul>{% for f in findings %}<li>{{ f }}</li>{% endfor %}</ul>
+  {% if details.patterns %}<h3>Patterns</h3>
+  <ul>{% for p in details.patterns %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+</div>
+<a class="btn" href="{{ url_for('download_report', scan_id=scan.id) }}">Download PDF</a>
+<a class="btn ghost" href="{{ url_for('results', scan_id=scan.id) }}">Back to result</a>
+{% endblock %}

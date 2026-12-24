@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Result #{{ scan.id }} - MailShield{% endblock %}
+{% block body %}
+{% set lvl = details.level or 'Low' %}
+<h1>Scan Result #{{ scan.id }}</h1>
+<div class="verdict {{ lvl|lower }}">
+  <div>
+    <div class="big">{{ scan.risk_score }}<small>/100</small></div>
+    <div>{{ lvl }} Risk &middot; {{ scan.result }}</div>
+  </div>
+  <div class="bar"><div class="fill {{ lvl|lower }}" style="width: {{ scan.risk_score }}%"></div></div>
+</div>
+
+<div class="panel">
+  <h3>Email</h3>
+  <p><b>From:</b> {{ scan.sender or '-' }}</p>
+  <p><b>Subject:</b> {{ scan.subject or '-' }}</p>
+  <p class="muted small">Scanned: {{ scan.scanned_at }}</p>
+</div>
+
+{% if details.breakdown %}
+<div class="panel">
+  <h3>Score breakdown</h3>
+  <table>
+    <tr><th>Check</th><th>Score</th><th>Weight</th></tr>
+    {% for b in details.breakdown %}
+    <tr>
+      <td>{{ b.label }}</td>
+      {% if b.available %}<td>{{ b.score }}</td><td>{{ b.weight }}%</td>
+      {% else %}<td colspan="2" class="muted">no data (weight redistributed to the other checks)</td>{% endif %}
+    </tr>
+    {% endfor %}
+  </table>
+  {% if details.bonus %}<p class="small">Correlation bonus: +{{ details.bonus }}</p>{% endif %}
+  {% if details.auth and details.auth.verified %}
+  <p class="small">SPF: {{ details.auth.spf or '-' }} | DKIM: {{ details.auth.dkim or '-' }} | DMARC: {{ details.auth.dmarc or '-' }}</p>
+  {% endif %}
+</div>
+{% endif %}
+
+{% if details.patterns %}
+<div class="panel">
+  <h3>Correlated patterns</h3>
+  <ul>{% for p in details.patterns %}<li>{{ p }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+
+<div class="panel">
+  <h3>Reasons / findings</h3>
+  <ul>{% for r in scan.reasons.split('; ') if r %}<li>{{ r }}</li>{% endfor %}</ul>
+</div>
+
+<a class="btn" href="{{ url_for('report', scan_id=scan.id) }}">View report</a>
+<a class="btn ghost" href="{{ url_for('analyze') }}">New scan</a>
+{% endblock %}

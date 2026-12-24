@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Analyze - MailShield{% endblock %}
+{% block body %}
+<h1>Analyze Email</h1>
+<form method="post" action="{{ url_for('analyze') }}" enctype="multipart/form-data" class="panel" id="analyzeForm">
+  <label>Sender (From)</label>
+  <input type="text" name="sender" placeholder="support@paypa1-secure.xyz">
+  <label>Subject</label>
+  <input type="text" name="subject" placeholder="Urgent: verify your account">
+  <label>Email content</label>
+  <textarea name="content" rows="9" placeholder="Paste the email text here"></textarea>
+
+  <button type="button" class="link" id="toggleAdvanced">▸ Advanced (headers, .eml, attachment)</button>
+  <div id="advanced" hidden>
+    <p class="muted small">Optional. Without these, the header, SPF/DKIM/DMARC and attachment checks will show "no data".</p>
+    <label>.eml file upload</label>
+    <input type="file" name="eml_file" accept=".eml">
+    <label>Paste raw headers</label>
+    <textarea name="raw_headers" rows="6" placeholder="Received: from ...&#10;Authentication-Results: mx.google.com; spf=pass ..."></textarea>
+    <label>Reply-To (optional)</label>
+    <input type="text" name="reply_to">
+    <label>Attachment</label>
+    <input type="file" name="attachment">
+  </div>
+  <button type="submit" class="btn" id="analyzeBtn">Analyze</button>
+</form>
+{% endblock %}

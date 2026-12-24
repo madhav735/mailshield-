@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Spot phishing emails before it's too late</h1>
+<p class="muted">Content AI, headers, SPF/DKIM/DMARC, domain, URL and attachment checks, all in one place.</p>
+<div class="cards">
+  <div class="card"><span class="num">{{ stats.total }}</span><span>Total scans</span></div>
+  <div class="card bad"><span class="num">{{ stats.phishing }}</span><span>Phishing</span></div>
+  <div class="card warn"><span class="num">{{ stats.suspicious }}</span><span>Suspicious</span></div>
+  <div class="card good"><span class="num">{{ stats.safe }}</span><span>Safe</span></div>
+</div>
+<a class="btn" href="{{ url_for('analyze') }}">Analyze an email</a>
+{% endblock %}

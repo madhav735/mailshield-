@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}History - MailShield{% endblock %}
+{% block body %}
+<h1>Scan History</h1>
+<div class="panel">
+{% if scans %}
+  <table>
+    <tr><th>#</th><th>Date</th><th>Sender</th><th>Subject</th><th>Result</th><th>Score</th><th></th></tr>
+    {% for s in scans %}
+    <tr>
+      <td>{{ s.id }}</td><td>{{ s.scanned_at }}</td><td>{{ s.sender or '-' }}</td>
+      <td>{{ s.subject or '-' }}</td>
+      <td><span class="tag {{ s.result|lower }}">{{ s.result }}</span></td>
+      <td>{{ s.risk_score }}</td>
+      <td><a href="{{ url_for('results', scan_id=s.id) }}">View</a> &middot;
+          <a href="{{ url_for('report', scan_id=s.id) }}">Report</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+{% else %}<p class="muted">History is empty.</p>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - MailShield{% endblock %}
+{% block body %}
+<h1>Dashboard</h1>
+<div class="cards">
+  <div class="card"><span class="num">{{ stats.total }}</span><span>Total</span></div>
+  <div class="card bad"><span class="num">{{ stats.phishing }}</span><span>Phishing</span></div>
+  <div class="card warn"><span class="num">{{ stats.suspicious }}</span><span>Suspicious</span></div>
+  <div class="card good"><span class="num">{{ stats.safe }}</span><span>Safe</span></div>
+</div>
+
+<div class="panel">
+  <h3>Distribution</h3>
+  {% for label, key, cls in [('Phishing','phishing','high'),('Suspicious','suspicious','medium'),('Safe','safe','low')] %}
+  {% set pct = (stats[key] / stats.total * 100) if stats.total else 0 %}
+  <div class="row"><span class="lbl">{{ label }}</span>
+    <div class="bar"><div class="fill {{ cls }}" style="width: {{ pct }}%"></div></div>
+    <span class="pct">{{ pct|round|int }}%</span></div>
+  {% endfor %}
+</div>
+
+<div class="panel">
+  <h3>Recent scans</h3>
+  {% if recent %}
+  <table>
+    <tr><th>#</th><th>Sender</th><th>Subject</th><th>Result</th><th>Score</th></tr>
+    {% for s in recent %}
+    <tr onclick="location.href='{{ url_for('results', scan_id=s.id) }}'" class="click">
+      <td>{{ s.id }}</td><td>{{ s.sender or '-' }}</td><td>{{ s.subject or '-' }}</td>
+      <td><span class="tag {{ s.result|lower }}">{{ s.result }}</span></td><td>{{ s.risk_score }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">No scans yet.</p>{% endif %}
+</div>
+{% endblock %}

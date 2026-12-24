@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Risk Simulator - MailShield{% endblock %}
+{% block body %}
+<h1>Risk Simulator</h1>
+<p class="muted">Select risk factors and see how the score changes. This is for learning only and is separate from a real scan's score.</p>
+<div class="panel">
+  <div class="options">
+    <label class="risk-option"><input type="checkbox" data-weight="20"> Urgent language ("act now")</label>
+    <label class="risk-option"><input type="checkbox" data-weight="20"> Asks for a password / OTP</label>
+    <label class="risk-option"><input type="checkbox" data-weight="25"> Link uses an IP address or shortener</label>
+    <label class="risk-option"><input type="checkbox" data-weight="25"> Lookalike sender domain</label>
+    <label class="risk-option"><input type="checkbox" data-weight="30"> Executable/macro attachment</label>
+    <label class="risk-option"><input type="checkbox" data-weight="20"> SPF/DKIM/DMARC failure</label>
+    <label class="risk-option"><input type="checkbox" data-weight="10"> Generic greeting</label>
+  </div>
+  <button class="btn" id="simulateBtn" type="button">Simulate</button>
+</div>
+<div class="panel center">
+  <div class="big"><span id="riskScore">0</span><small>/100</small></div>
+  <div class="bar"><div class="fill low" id="riskProgress" style="width: 0%"></div></div>
+  <div id="riskLevel" class="lvl">Low Risk</div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/simulator.js') }}"></script>{% endblock %}
